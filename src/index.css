@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The Classic Cafe Design System - Warm, Cozy, Student-Friendly */
+
+@layer base {
+  :root {
+    /* Warm cream background */
+    --background: 35 40% 97%;
+    --foreground: 25 30% 12%;
+
+    /* Card surfaces */
+    --card: 35 35% 98%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 35 35% 98%;
+    --popover-foreground: 25 30% 12%;
+
+    /* Warm terracotta primary */
+    --primary: 24 70% 50%;
+    --primary-foreground: 35 40% 98%;
+
+    /* Coffee brown secondary */
+    --secondary: 25 25% 20%;
+    --secondary-foreground: 35 40% 98%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Warm amber accent */
+    --accent: 35 85% 55%;
+    --accent-foreground: 25 30% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 35 40% 98%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 88%;
+    --ring: 24 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* WhatsApp green */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    /* Best seller badge */
+    --badge-hot: 15 90% 55%;
+
+    --sidebar-background: 35 40% 97%;
+    --sidebar-foreground: 25 30% 12%;
+    --sidebar-primary: 24 70% 50%;
+    --sidebar-primary-foreground: 35 40% 98%;
+    --sidebar-accent: 35 20% 92%;
+    --sidebar-accent-foreground: 25 30% 12%;
+    --sidebar-border: 35 25% 85%;
+    --sidebar-ring: 24 70% 50%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 35 30% 95%;
+
+    --card: 25 20% 12%;
+    --card-foreground: 35 30% 95%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 35 30% 95%;
+
+    --primary: 24 70% 55%;
+    --primary-foreground: 35 40% 98%;
+
+    --secondary: 35 20% 85%;
+    --secondary-foreground: 25 25% 10%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 35 85% 55%;
+    --accent-foreground: 25 25% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 35 40% 98%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 24 70% 55%;
+
+    --sidebar-background: 25 25% 8%;
+    --sidebar-foreground: 35 30% 95%;
+    --sidebar-primary: 24 70% 55%;
+    --sidebar-primary-foreground: 35 40% 98%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 35 30% 95%;
+    --sidebar-border: 25 15% 20%;
+    --sidebar-ring: 24 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  /* Pulse animation for buttons */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(24 70% 50% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px 8px hsl(24 70% 50% / 0.2);
+    }
+  }
+
+  /* WhatsApp pulse */
+  .whatsapp-pulse {
+    animation: whatsappPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes whatsappPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(142 70% 45% / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 25px 10px hsl(142 70% 45% / 0.2);
+    }
+  }
+
+  /* Card glow on hover */
+  .card-glow {
+    transition: all 0.3s ease;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 8px 30px hsl(24 70% 50% / 0.15), 0 0 0 2px hsl(24 70% 50% / 0.3);
+    transform: translateY(-4px);
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+}
